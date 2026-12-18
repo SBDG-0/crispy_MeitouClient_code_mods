@@ -1,0 +1,13 @@
+{
+  "id": "dxseba.cannibalism.shared",
+  "version": "1.0.0",
+  "apiVersion": 9,
+  "assemblies": [
+    "Cannibalism.dll"
+  ],
+  "entry": "Meitou.Cannibalism.CannibalismMod",
+  "incompatible": [
+    "dxseba.cannibalism"
+  ],
+  "gameVersion": ">=0.30.2"
+}

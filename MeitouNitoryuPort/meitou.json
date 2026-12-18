@@ -1,0 +1,10 @@
+{
+  "id": "dxseba.nitoryu",
+  "version": "1.1.1",
+  "apiVersion": 9,
+  "assemblies": [
+    "Nitoryu.dll"
+  ],
+  "entry": "Meitou.Nitoryu.NitoryuMod",
+  "gameVersion": ">=0.31.1"
+}

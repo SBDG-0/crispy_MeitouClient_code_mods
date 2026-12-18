@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<ModData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <id>3857271598</id>
+  <mod>MeitouSparringPort</mod>
+  <title>[MeitouClient] Sparring Port</title>
+  <tags />
+  <visibility>0</visibility>
+  <lastUpdate>2026-12-18T00:48:49.7175861+01:00</lastUpdate>
+</ModData>

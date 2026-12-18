@@ -1,0 +1,13 @@
+<Project>
+  <ItemGroup>
+    <Reference Include="MeitouClient"><HintPath>$(MeitouRuntimePath)/MeitouClient.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Meitou.Simulation"><HintPath>$(MeitouRuntimePath)/Meitou.Simulation.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Meitou.Core"><HintPath>$(MeitouRuntimePath)/Meitou.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Meitou.Data"><HintPath>$(MeitouRuntimePath)/Meitou.Data.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(MeitouRuntimePath)/0Harmony.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <Target Name="CheckMeitouRuntime" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(MeitouRuntimePath)' == ''" Text="Set MeitouRuntimePath or MEITOU_RUNTIME to an installed Meitou version folder." />
+    <Error Condition="!Exists('$(MeitouRuntimePath)/MeitouClient.dll')" Text="MeitouClient.dll is missing from MeitouRuntimePath: $(MeitouRuntimePath)" />
+  </Target>
+</Project>

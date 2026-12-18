@@ -1,0 +1,44 @@
+name: Package and release mods
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mod-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Package mods and validate ZIPs
+        run: python3 .github/scripts/package_mods.py
+      - name: Save downloadable packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: meitou-mod-packages
+          path: .releases/*.zip
+          if-no-files-found: error
+          compression-level: 0
+      - name: Publish tagged GitHub release
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release create "$RELEASE_TAG" .releases/*.zip \
+            --verify-tag --title "$RELEASE_TAG" --generate-notes

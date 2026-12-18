@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><AssemblyName>MeitouSkillLevelUpInfoPort.Checks</AssemblyName></PropertyGroup>
+  <ItemGroup><Compile Include="../src/**/*.cs" /><Compile Include="*.cs" /></ItemGroup>
+</Project>

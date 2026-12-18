@@ -1,0 +1,10 @@
+{
+  "id": "SparringMeitou",
+  "apiVersion": 9,
+  "version": "0.6.0",
+  "gameVersion": ">=0.31.1",
+  "assemblies": ["SparringMeitou.dll"],
+  "entry": "SparringMeitou.SparringMod"
+}
+
+
