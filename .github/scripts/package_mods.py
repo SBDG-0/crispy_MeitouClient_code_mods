@@ -48,9 +48,6 @@ def package(root, output):
             for path, relative in files(mod):
                 if relative.parts[0] == "source":
                     continue
-                # Steam publishing metadata is not needed for manual installation.
-                if path.suffix.lower() in {".info", ".img"}:
-                    continue
                 archive.write(path, f"{mod.name}/{relative.as_posix()}")
             archive.writestr(f"{mod.name}/{source_name}", buffer.getvalue())
         with ZipFile(destination) as archive:

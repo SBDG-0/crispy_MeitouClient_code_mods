@@ -94,6 +94,7 @@ public sealed class NitoryuMod : IMod, IModDataPhase, INitoryuApi, IModDependent
         context.AddUi(marks);
         context.AddFrame(marks.Frame);
         context.AddFrame(StatsPanels.Frame);
+        InventoryButtonBounds.Install(context.Harmony, () => session.Settings.UiButtonSize);
         context.AddUi(new InventoryButtons(session, context.Folder));
     }
 

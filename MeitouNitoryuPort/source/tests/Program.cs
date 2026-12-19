@@ -104,6 +104,14 @@ static class Program
         Check(world.SaveFields.Bool(actor,Meitou.Simulation.Saving.CharacterSaveRecord.Stats,"nitoryu any weapon")==true,"any weapon persists");
         Console.WriteLine("PASS: real Nitoryu system applies and persists both toggles, validates ownership and rejects duplicate actors");
 
+        InventoryButtonBounds.Install(new HarmonyLib.Harmony("nitoryu.nue-layout-check"));
+        var shiftedSlot = new UiRect(400,200,330,66);
+        var clippedSlot = InventoryButtonBounds.Fit(shiftedSlot,new UiRect(0,0,600,700),new UiRect(0,0,600,700));
+        Check(clippedSlot.X==400 && clippedSlot.Width==200 && clippedSlot.Height==66,
+            "right-shifted NUE-style slot uses visible width instead of clipped grid edge");
+        Check(InventoryButtonBounds.Fit(new UiRect(10,20,330,66),null,null).Width==330,
+            "unclipped vanilla slot keeps full width");
+        Console.WriteLine("PASS: native screen hook resolves and final slot geometry respects clipping");
         // Build and click the real inventory control with no client simulation.
         var inventory=new InventoryButtons(session,"H:/_steam-library-m2-d/steamapps/workshop/content/233860/3812165089");
         SimCommand? queued=null;
@@ -135,7 +143,29 @@ static class Program
             Check(image is not null && File.Exists(image),"original Nitoryu icon resolves");
             return image!;
         }
-        Present(); Check(Icon().EndsWith("Nitoryu_two_blades.png"),"initial dual icon");
+        Present();
+        var nueSlot=new UiRect(400,200,80,60);
+        var nueControls=new List<UiControl>{
+            new("Root","Window",new UiRect(0,0,1200,900),"","","",true,new Dictionary<string,string>(),default),
+            new("back","Widget",nueSlot,"","","",true,new Dictionary<string,string>{{"NuePrimaryRow","0"}},default,Clip:nueSlot),
+            new("lbWeapon1_2","TextBox",new UiRect(400,282,80,18),"","","",true,new Dictionary<string,string>(),default)
+        };
+        typeof(InventoryButtonBounds).GetMethod("Capture",BindingFlags.Static|BindingFlags.NonPublic)!.Invoke(null,["inventory",nueControls]);
+        InventoryButtonBounds.ReserveRow(nueControls,22);
+        typeof(InventoryButtonBounds).GetMethod("Capture",BindingFlags.Static|BindingFlags.NonPublic)!.Invoke(null,["inventory",nueControls]);
+        var nueContext=(UiScreenContext)typeof(UiScreenContext).GetConstructors(BindingFlags.Instance|BindingFlags.NonPublic).Single()
+            .Invoke([screen,"back",nueSlot,null,null,character,null]);
+        var nueButtons=(UiNode)build.Invoke(inventory,[nueContext])!;
+        Check(nueButtons.Children.Count==2 && nueButtons.Placement.Top==61 && nueButtons.Children[0].Placement.Left==17
+            && nueButtons.Children[1].Placement.Left==41,"NUE buttons centered below Primary I within the gap before Primary II");
+        typeof(InventoryButtonBounds).GetMethod("Clear",BindingFlags.Static|BindingFlags.NonPublic)!.Invoke(null,null);
+        Check(Icon().EndsWith("Nitoryu_two_blades.png"),"vanilla layout unchanged after NUE build");
+        settings.UiButtonSize=40;
+        var larger=(UiNode)build.Invoke(inventory,[context])!;
+        Check(larger.Children.All(n => n.Placement.Width==40 && n.Placement.Height==40),"local button size applies immediately without a simulation tick");
+        InventoryButtonBounds.ReserveRow(nueControls,40);
+        Check(nueControls.Single(c=>c.Name=="lbWeapon1_2").Bounds.Y>=302,"NUE reserves space for the larger button row");
+        settings.UiButtonSize=22;
         foreach(bool wantOn in new[]{false,true})
         {
             press.Invoke(inventory,[new UiActionContext(null!,actor.Slot+"."+actor.Generation),false]);

@@ -15,6 +15,8 @@ Editable source and build support for [MeitouNitoryuPort](../README.md). Runtime
 
 Local release ZIPs are in repository-root `.releases/`, outside the mod folders and ignored by Git.
 
+Version 1.1.2 includes the NUE final-layout hook, below-slot controls, and immediate client-local button sizing. Button visibility and sizing are confirmed in-game with NUE and regular Meitou.
+
 ## Build and checks
 
 From this directory:

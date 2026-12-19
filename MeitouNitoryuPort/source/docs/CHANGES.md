@@ -1,5 +1,14 @@
 # Nitoryu multiplayer repair — 2026-12-16
 
+## 1.1.2 — NUE compatibility and live button sizing
+
+- Rebuilds the extension controls after NUE finishes its native inventory layout, preserving action and hit-test registration.
+- Places both controls beneath NUE Primary I and reserves a row matching the selected size. Standard Meitou retains the upper-right weapon-slot placement.
+- Reads button size directly from the local settings so changes apply without a simulation tick, including while paused or connected as a client.
+- Preserves both controls when no eligible weapon pair is equipped. NUE detection uses its native slot marker; no NUE dependency or load-order adjustment is required.
+
+Verified in-game by the maintainer with NUE and regular Meitou: both buttons appear and the size setting works. Existing multiplayer and focused geometry/sizing checks pass against Meitou 0.35.0.
+
 ## 1.1.1 — stable slot controls and local mod rename
 
 The installed mod is now MeitouNitoryuPort. Its manifest ID, skill IDs and save keys are unchanged. Both buttons are built once against the full `back` inventory section, rather than per weapon item. The stance control stays on the left and any-weapon control on the right, with a two-pixel gap at the section's right edge. Every player character publishes button state even without an eligible pair, so neither control disappears or moves when either flag changes. The master button setting still controls the group. Build and the existing focused UI check passed, including all four on/off combinations with no eligible pair. No additional live harness was run for this UI edit.

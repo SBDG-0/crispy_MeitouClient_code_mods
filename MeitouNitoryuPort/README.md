@@ -4,6 +4,8 @@
 
 A local replacement for the Meitou Nitoryu code port, with working multiplayer inventory toggles and synchronized dual-wield presentation. Based on the installed dxseba Nitoryu port with basic build and regression checks passing against MeitouClient 0.35.0. Multiplayer gameplay is confirmed working by the maintainer.
 
+**Version:** 1.1.2
+
 ## Installation
 
 1. Keep the original **Nitoryu.mod** enabled. It supplies Nitoryu's game data, icons, settings and animation assets.
@@ -15,9 +17,11 @@ Requires MeitouClient **0.31.1 or later**. No separate Harmony installation is n
 
 ## Using the toggle
 
-Open your character's inventory. Both controls stay next to each other at the top-right end of the full Weapon I slot, even when it is empty or the equipped pair is ineligible. The left button toggles two-blade stance; the right toggles any-weapon pairing. Neither control disappears when the other is changed. Both work while paused.
+Open your character's inventory. Both controls stay next to each other, even when the weapon slot is empty or the equipped pair is ineligible. Standard Meitou places them at the upper-right edge of Weapon I; NUE places them below Primary I. The left button toggles two-blade stance; the right toggles any-weapon pairing. Neither control disappears when the other is changed. Both work while paused. The **Button size, px** setting applies immediately on your own client, including while paused. NUE reserves enough space for the chosen size instead of shrinking the buttons. No separate compatibility patch or special NUE load order is required.
 
 The original pairing rules still apply. Ineligible pairs and unsupported two-handed weapons do not become dual-wieldable. The inventory-button master setting controls the whole group; the old weapon-dependent hiding and separate any-weapon visibility setting no longer hide individual controls.
+
+Version 1.1.2 button visibility and size settings have been verified in-game by the maintainer with both NUE and regular Meitou. Existing multiplayer command and state checks also pass against Meitou 0.35.0.
 
 ## Changes
 

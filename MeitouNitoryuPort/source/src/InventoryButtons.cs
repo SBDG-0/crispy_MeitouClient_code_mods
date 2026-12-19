@@ -10,7 +10,7 @@ namespace Meitou.Nitoryu;
 readonly record struct ButtonState(bool Pair, bool On, bool AnyCandidate, bool AnyOn);
 
 /// <summary>
-/// Two persistent controls at the full back weapon slot's top-right corner, once per inventory rather than once per equipped item.
+/// Two persistent controls at the visible back weapon slot's top-right corner, once per inventory rather than once per equipped item.
 /// The stance control is on the left and the any-weapon control on the right, with a two-pixel gap. Both stay visible for player
 /// characters regardless of pair eligibility and stance. Each is B x B pixels (<c>[UI] button_size</c>, 12 to 64, else 22).
 /// <c>[UI] toggle_button=0</c> hides both; <c>[UI] button_tips</c> gives each its hint. A click queues the order (the picture swaps at once);
@@ -37,7 +37,7 @@ sealed class InventoryButtons(NitoryuSession session, string folder) : IUiExtens
         _button = registration.RegisterStyle("button", new() { Skin = "Kenshi_Button1Skin", TextAlign = "Center" });
         _press = registration.RegisterAction("toggle", a => Press(a, any: false));
         _pressAny = registration.RegisterAction("any", a => Press(a, any: true));
-        foreach (string screen in Screens) registration.AddScreenControls(screen, "back", UiAnchorPlacement.Inside, Build);
+        foreach (string screen in Screens) registration.AddScreenControls(screen, "back", UiAnchorPlacement.Right, Build);
     }
 
     UiNode? Build(UiScreenContext context)
@@ -47,15 +47,25 @@ sealed class InventoryButtons(NitoryuSession session, string folder) : IUiExtens
         if (Shown(c.Id) is not { } state) return null;
 
         _last = context;
-        int b = config.ButtonSize is >= 12 and <= 64 ? config.ButtonSize : 22;
-        float w = context.Anchor.Width;
+        int b = Math.Clamp(session.Settings.UiButtonSize, 12, 64);
+        var visible = InventoryButtonBounds.Visible(context.Screen, context.Anchor);
+        if (visible.Width < 26 || visible.Height < 12) return null;
+
+        float w = MathF.Max(visible.Width, 2 * b + 2);
+        float x = visible.X + visible.Width - w;
+        float left = InventoryButtonBounds.Below(context.Screen) ? (w - 2 * b - 2) / 2 : w - 2 - 2 * b;
         string who = c.Id.Slot.ToString(CultureInfo.InvariantCulture) + "." + c.Id.Generation.ToString(CultureInfo.InvariantCulture);
-        var root = new UiNode("nitoryu-buttons") { Pickable = false };
+        var root = new UiNode("nitoryu-buttons")
+        {
+            Pickable = false,
+            Placement = new UiPlacement(w, MathF.Max(visible.Height, b),
+                Left: x - context.Anchor.X - context.Anchor.Width, Top: visible.Y - context.Anchor.Y),
+        };
         string stanceTip = session.Text["tip.stance_button", StanceTip];
-        root.Children.Add(Button("nitoryu-dual", _press, who, state.On ? "Nitoryu_two_blades.png" : "Nitoryu_one_blade.png", stanceTip, b, w - 2 - 2 * b));
+        root.Children.Add(Button("nitoryu-dual", _press, who, state.On ? "Nitoryu_two_blades.png" : "Nitoryu_one_blade.png", stanceTip, b, left));
         string image = state.AnyOn ? "Nitoryu_any_weapon.png" : "Nitoryu_any_weapon_off.png";
         string anyTip = session.Text["tip.any_weapon_button", AnyTip];
-        root.Children.Add(Button("nitoryu-any", _pressAny, who, image, anyTip, b, w - b));
+        root.Children.Add(Button("nitoryu-any", _pressAny, who, image, anyTip, b, left + b + 2));
 
         return root;
     }
