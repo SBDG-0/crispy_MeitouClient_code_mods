@@ -1,8 +1,14 @@
-# Meitou Client Code Mods
+# Meitou Client - Code Mods
+
+<p  align="center">
+  <a href="https://github.com/VlcekM/MeitouClient">
+    <img src="https://github.com/VlcekM/MeitouClient/blob/master/assets/branding/header.png" alt="MeitouClient" width="100%"> 
+  </a>
+</p>
 
 ## Description
 
-SavageBulldog’s gameplay and quality-of-life code mods for [MeitouClient](https://github.com/VlcekM/MeitouClient), with multiplayer support. Each mod is installed separately.
+Gameplay and quality-of-life code mods for [MeitouClient](https://github.com/VlcekM/MeitouClient), with multiplayer support. Each mod is installed separately.
 
 ## Mods
 
