@@ -1,5 +1,11 @@
 # Meitou Client - Code Mods
 
+<p  align="center">
+  <a href="https://steamcommunity.com/id/ShiShiYami/myworkshopfiles?appid=233860">
+    <img src="https://github.com/user-attachments/assets/852ea409-e481-473f-9781-bcb57a27257e" alt="Kenshi - Steam Workshop" width="100%"> 
+  </a>
+</p>
+
 ## Description
 
 Gameplay and quality-of-life code mods for [MeitouClient](https://github.com/VlcekM/MeitouClient), with multiplayer support. Each mod is installed separately.
