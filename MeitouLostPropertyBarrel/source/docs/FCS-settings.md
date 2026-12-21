@@ -21,6 +21,6 @@ The maintained package uses the following settings. Preserve building ID `100-Me
 
 Only this building and the Item Storage research extension are exported. Vanilla meshes, materials and collision remain referenced from the installed game. The Meitou code cleans successful deposits into this player-owned building; original Kenshi uses its native resource-storage behavior.
 
-In-game testing is confirmed by the maintainer. The source builder reproduces the maintained settings; generated data remains in source/artifacts until explicitly installed.
+Tested in-game. The source builder reproduces the maintained settings; generated data remains in source/artifacts until explicitly installed.
 
 Meitou version 1.0.1 registers an IStorageFilter that rejects StorageUse.Put for this building record only. Manual transfers bypass this filter; withdrawals and other containers remain eligible. No FCS behavior changes are required.

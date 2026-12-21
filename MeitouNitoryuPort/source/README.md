@@ -17,7 +17,7 @@ Local release ZIPs are in repository-root `.releases/`, outside the mod folders 
 
 Version 1.1.2 includes the NUE final-layout hook, below-slot controls, and immediate client-local button sizing. Button visibility and sizing are confirmed in-game with NUE and regular Meitou.
 
-Tested in-game and verified working in multiplayer on MeitouClient 0.43.0 by the maintainer. Basic compatibility checks also passed against 0.43.0.
+Tested in multiplayer on MeitouClient 0.43.0.
 
 ## Build and checks
 

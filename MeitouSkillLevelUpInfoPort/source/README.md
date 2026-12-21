@@ -15,7 +15,7 @@ Editable source and build support for [MeitouSkillLevelUpInfoPort](../README.md)
 
 Local release ZIPs are in repository-root `.releases/`, outside the mod folders and ignored by Git.
 
-Tested in-game and verified working in multiplayer on MeitouClient 0.43.0 by the maintainer. Basic compatibility checks also passed against 0.43.0.
+Tested in multiplayer on MeitouClient 0.43.0.
 
 ## Build and checks
 

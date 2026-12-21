@@ -7,7 +7,7 @@
 - Reads button size directly from the local settings so changes apply without a simulation tick, including while paused or connected as a client.
 - Preserves both controls when no eligible weapon pair is equipped. NUE detection uses its native slot marker; no NUE dependency or load-order adjustment is required.
 
-Verified in-game by the maintainer with NUE and regular Meitou: both buttons appear and the size setting works. Existing multiplayer and focused geometry/sizing checks pass against Meitou 0.35.0.
+Verified in-game with NUE and regular Meitou: both buttons appear and the size setting works. Existing multiplayer and focused geometry/sizing checks pass against Meitou 0.35.0.
 
 ## 1.1.1 — stable slot controls and local mod rename
 

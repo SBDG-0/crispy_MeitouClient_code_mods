@@ -16,9 +16,9 @@ Version 0.6.1 fixes the Squads-tab crash on Meitou 0.39.1+ by supplying optional
 Prisoner-bout API commands remain server-side integrations; this update does not itself make Proving Grounds multiplayer compatible. The Squads button integrates with the built-in Meitou Squads page; basic integration checks passed against 0.43.0.
 
 VALIDATION
-Basic checks cover command encoding, permissions across different players' squads, replicated client state, paused start/stop and automatic team balancing. Build and basic checks passed against MeitouClient 0.43.0. Multiplayer gameplay is confirmed working by the maintainer.
+Basic checks cover command encoding, permissions across different players' squads, replicated client state, paused start/stop and automatic team balancing. Build and basic checks passed against MeitouClient 0.43.0. Tested in multiplayer.
 
 LICENSE
 Code is distributed under GNU GPL version 3; see source/LICENSE. Upstream notices remain in effect.
 
-Tested in-game and verified working in multiplayer on MeitouClient 0.43.0 by the maintainer. Basic compatibility checks also passed against 0.43.0.
+Tested in multiplayer on MeitouClient 0.43.0.

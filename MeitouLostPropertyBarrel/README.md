@@ -8,7 +8,7 @@ A general-purpose storage barrel that removes stolen ownership tags from success
 
 [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3858490681)
 
-Tested in-game and verified working in multiplayer on MeitouClient 0.43.0 by the maintainer. Basic compatibility checks also passed against 0.43.0.
+Tested in multiplayer on MeitouClient 0.43.0.
 
 ## Installation and use
 
@@ -36,7 +36,7 @@ The builder reads the user's vanilla game data via KENSHI_PATH, merges the norma
 
 ## Verification
 
-Version 1.0.1 has been tested in-game by the maintainer, including the automatic-deposit blacklist. Build and focused regression checks passed against Meitou 0.43.0. The mod uses native transfer commands and inventory updates; it does not claim to fix unrelated Meitou storage synchronization bugs.
+Version 1.0.1 has been tested in-game, including the automatic-deposit blacklist. Build and focused regression checks passed against Meitou 0.43.0. The mod uses native transfer commands and inventory updates; it does not claim to fix unrelated Meitou storage synchronization bugs.
 
 ## Credits and license
 
