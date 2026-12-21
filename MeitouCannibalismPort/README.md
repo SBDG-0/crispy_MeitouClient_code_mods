@@ -6,7 +6,7 @@ Lets multiple selected characters eat the same victim at the same time in Meitou
 
 ## Requirements and installation
 
-- MeitouClient stable 0.30.2 or later. Basic build and regression checks passed against MeitouClient 0.35.0. Multiplayer gameplay is confirmed working by the maintainer.
+- MeitouClient stable 0.30.2 or later. Basic build and regression checks passed against MeitouClient 0.43.0. Multiplayer gameplay is confirmed working by the maintainer.
 - Copy the complete `MeitouCannibalismPort` folder into Kenshi's `mods` folder and enable `MeitouCannibalismPort.mod` in Meitou's mod list.
 - Disable the previous Cannibalism port (`Cannibalism.mod`). This package declares it incompatible to prevent duplicate menus and hunger recovery.
 - Install the identical package and enable the same mod list on the host/server and every client, then restart Meitou.
@@ -29,6 +29,8 @@ Build and development instructions: [source guide](source/README.md).
 ## License
 
 Code is distributed under [GNU GPL version 3](source/LICENSE). Existing upstream notices and included additional permissions are retained.
+
+Tested in-game and verified working in multiplayer on MeitouClient 0.43.0 by the maintainer. Basic compatibility checks also passed against 0.43.0.
 
 ---
 

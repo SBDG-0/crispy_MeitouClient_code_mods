@@ -8,6 +8,8 @@ A general-purpose storage barrel that removes stolen ownership tags from success
 
 [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3858490681)
 
+Tested in-game and verified working in multiplayer on MeitouClient 0.43.0 by the maintainer. Basic compatibility checks also passed against 0.43.0.
+
 ## Installation and use
 
 Requires MeitouClient 0.33.0 or later. Put this folder in Kenshi/mods, enable MeitouLostPropertyBarrel.mod, and restart Meitou. In multiplayer, install the same package and load order on the host/server and clients.
@@ -28,13 +30,13 @@ Editable C# source, the data builder and focused checks are in the [source folde
 
 Build with .NET 11:
 
-`./source/build.ps1 -MeitouRuntimePath "I:\.other.games\_kenshi_meitou\versions\0.33.0"`
+`./source/build.ps1 -MeitouRuntimePath "I:\.other.games\_kenshi_meitou\versions\0.43.0"`
 
 The builder reads the user's vanilla game data via KENSHI_PATH, merges the normal base files and creates a two-record .mod patch. It does not redistribute vanilla meshes, collision files or textures.
 
 ## Verification
 
-Version 1.0.1 has been tested in-game by the maintainer, including the automatic-deposit blacklist. Build and focused regression checks passed against Meitou 0.35.0. The mod uses native transfer commands and inventory updates; it does not claim to fix unrelated Meitou storage synchronization bugs.
+Version 1.0.1 has been tested in-game by the maintainer, including the automatic-deposit blacklist. Build and focused regression checks passed against Meitou 0.43.0. The mod uses native transfer commands and inventory updates; it does not claim to fix unrelated Meitou storage synchronization bugs.
 
 ## Credits and license
 

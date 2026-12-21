@@ -12,6 +12,7 @@ using Meitou.Simulation.Player;
 using Meitou.Simulation.Population;
 using Meitou.Simulation.Replication;
 using SparringMeitou;
+using SparCommand = SparringMeitou.SparCommand;
 
 static class Program
 {
@@ -105,6 +106,22 @@ static class Program
             (new CharacterId(102,0),50f),(new CharacterId(103,0),20f),(new CharacterId(104,0),10f)});
         Check(balanced.A.Length==3&&balanced.B.Length==2&&balanced.A.Contains(new CharacterId(104,0)),"odd fighter joins weaker team");
         Console.WriteLine("PASS: automatic team transport, paused start, faction permissions and odd fighter balancing");
+        SquadsSparButton.Install(new HarmonyLib.Harmony("sparring.squads-compatibility-check"));
+        var canvasType=typeof(UiHost).Assembly.GetType("Meitou.Game.Ui.Kit.KitCanvas",true)!;
+        var button=canvasType.GetMethod("ForgedButton")!;
+        var buttonArgs=SquadsSparButton.WithOptionalDefaults(button,1UL,new Meitou.Data.Ui.UiRect(0,0,132,40),"Spar",false,false,false,12f,true,"tip");
+        Check(buttonArgs.Length==button.GetParameters().Length,"reflected button receives every installed parameter");
+        for(int i=9;i<buttonArgs.Length;i++) Check(Equals(buttonArgs[i],button.GetParameters()[i].DefaultValue),"new optional button argument uses engine default");
+        Console.WriteLine("PASS: Squads button reflection supplies optional arguments from installed engine signature");
+        var stops=SquadsSparButton.StopOrders([a,b,a],world.Tick);
+        Check(stops.Length==2 && stops[0].Who==a && stops[1].Who==b && stops.All(c=>c.Tick==world.Tick),
+            "Squads stop button queues one current-tick stop per selected fighter");
+        Check(SquadsSparButton.StopOrders([],world.Tick).Length==0,"empty selection queues no stops");
+        Check(SquadsSparButton.CanStop([a],system.ApiView),"Stop enabled for a selected active fighter");
+        Check(!SquadsSparButton.CanStop([enemy],system.ApiView) && !SquadsSparButton.CanStop([],system.ApiView),
+            "Stop disabled for idle or empty selection");
+        Check(!SquadsSparButton.CanStop([a],SparSystem.SparApiView.Empty),"Stop disabled when nobody is sparring");
+        Console.WriteLine("PASS: Squads stop selection uses existing multiplayer stop commands");
     }
 }
 

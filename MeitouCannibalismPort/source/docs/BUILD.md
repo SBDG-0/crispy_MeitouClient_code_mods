@@ -11,7 +11,7 @@
 From this mod's `source` folder, run:
 
 ```powershell
-./build.ps1 -MeitouRuntimePath 'I:\.other.games\_kenshi_meitou\versions\0.35.0'
+./build.ps1 -MeitouRuntimePath 'I:\.other.games\_kenshi_meitou\versions\0.43.0'
 ```
 
 Change the runtime path to the version you are targeting. `MEITOU_RUNTIME` can supply the same value. Use `-DotnetPath` to select a portable SDK executable and `-Configuration Debug` for a debug build.
@@ -23,7 +23,7 @@ The helper does not overwrite the shipped DLL, `.mod` data or installed game fil
 ## Existing checks
 
 ```powershell
-./build.ps1 -MeitouRuntimePath 'I:\.other.games\_kenshi_meitou\versions\0.35.0' -Check
+./build.ps1 -MeitouRuntimePath 'I:\.other.games\_kenshi_meitou\versions\0.43.0' -Check
 ```
 
 The executable checks are in `tests/Tests.csproj`; they are not a `dotnet test` project. The helper supplies their runtime resolver and package paths. No game session is launched automatically. A failed check after changing Meitou versions may require reviewing compatibility with that version.
@@ -33,7 +33,7 @@ The executable checks are in `tests/Tests.csproj`; they are not a `dotnet test` 
 Only Lost Property Barrel has a data builder:
 
 ```powershell
-./build.ps1 -MeitouRuntimePath 'I:\.other.games\_kenshi_meitou\versions\0.35.0' `
+./build.ps1 -MeitouRuntimePath 'I:\.other.games\_kenshi_meitou\versions\0.43.0' `
     -BuildData -KenshiPath 'H:\_steam-library-m2-d\steamapps\common\Kenshi'
 ```
 

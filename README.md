@@ -18,9 +18,11 @@ Gameplay and quality-of-life code mods for [MeitouClient](https://github.com/Vlc
 | [Lost Property Barrel](MeitouLostPropertyBarrel/README.md) | Removes stolen tags from deposited goods. Barrel A appearance, 22×24 storage, 25× stacking and no automatic deposits in Meitou; build under Camping using two Wooden Bowls. | Meitou 0.33.0+; research Item Storage to build it. | [Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3858490681) |
 | [Nitoryu Port](MeitouNitoryuPort/README.md) | Adds multiplayer dual-wield controls, with two persistent, adjustable inventory buttons and NUE compatibility. | Meitou 0.31.1+ and the original [Nitoryu: Dual Wielding](https://steamcommunity.com/sharedfiles/filedetails/?id=3812165089) enabled for its data and assets. | [Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3857167195) |
 | [Skill Level Up Info Port](MeitouSkillLevelUpInfoPort/README.md) | Shows gold level-ups and blue XP gains near characters, with optional recent-training bars. | Meitou 0.33.0+; standalone replacement. | [Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3857956556) |
-| [Sparring Port](MeitouSparringPort/README.txt) | Enables same-faction multiplayer sparring and automatically balanced team matches from the Squads page. | Meitou 0.31.1+; standalone replacement. | [Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3857271598) |
+| [Sparring Port](MeitouSparringPort/README.txt) | Enables same-faction multiplayer sparring and balanced team matches, with Spar and Stop controls on the Squads page. | Meitou 0.31.1+; standalone replacement. | [Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3857271598) |
 
-The listed versions are each package’s declared minimum. All five mods passed basic builds and regression checks against installed Meitou 0.35.0 and are confirmed working in multiplayer by the maintainer.
+The listed versions are each package’s declared minimum. All five mods passed basic builds and regression checks against installed Meitou 0.43.0 and are confirmed working in multiplayer by the maintainer.
+
+Tested in-game and verified working in multiplayer on MeitouClient 0.43.0 by the maintainer. Basic compatibility checks also passed against 0.43.0.
 
 ## Installation
 

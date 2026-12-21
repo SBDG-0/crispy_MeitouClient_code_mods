@@ -4,6 +4,8 @@ Displays Skill Level Up Info-style floating notifications near your controllable
 
 **Version:** 1.0.2
 
+Tested in-game and verified working in multiplayer on MeitouClient 0.43.0 by the maintainer. Basic compatibility checks also passed against 0.43.0.
+
 ## Installation
 
 Requires Meitou 0.33.0 or later. Put this folder in Kenshi/mods and enable MeitouSkillLevelUpInfoPort.mod. Disable MeitouLevelUpNotify.mod or other level/XP notifiers to avoid duplicate notices. Restart after changing code mods. Original Workshop files are not changed.
@@ -30,9 +32,9 @@ Tracks the 33 normal trained skill fields; temporary equipment/injury modifiers,
 
 Current C# source, focused checks and build instructions are in [source/README.md](source/README.md). Build with .NET 11:
 
-`./source/build.ps1 -MeitouRuntimePath "I:\.other.games\_kenshi_meitou\versions\0.35.0"`
+`./source/build.ps1 -MeitouRuntimePath "I:\.other.games\_kenshi_meitou\versions\0.43.0"`
 
-Basic checks cover immediate whole-level notifications, fractional thresholds, decreases, gain-feed serialization and the floating label node. Build and basic checks passed against installed Meitou 0.35.0. Focused checks cover retained XP during cooldown, immediate gold levels, raw native-style controls, multiple labels, current draw-pass projection, pausing and fast-speed lifetime. Native drawing integration uses isolated Harmony hooks and requires the built-in DamageFloaters layout from Meitou 0.33.0. Multiplayer gameplay and visual behavior are confirmed working by the maintainer.
+Basic checks cover immediate whole-level notifications, fractional thresholds, decreases, gain-feed serialization and the floating label node. Build and basic checks passed against installed Meitou 0.43.0. Focused checks cover retained XP during cooldown, immediate gold levels, raw native-style controls, multiple labels, current draw-pass projection, pausing and fast-speed lifetime. Native drawing integration uses isolated Harmony hooks and requires the built-in DamageFloaters layout from Meitou 0.33.0. Multiplayer gameplay and visual behavior are confirmed working by the maintainer.
 
 ## Credits and license
 

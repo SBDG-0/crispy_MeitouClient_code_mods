@@ -17,14 +17,16 @@ Local release ZIPs are in repository-root `.releases/`, outside the mod folders 
 
 Version 1.1.2 includes the NUE final-layout hook, below-slot controls, and immediate client-local button sizing. Button visibility and sizing are confirmed in-game with NUE and regular Meitou.
 
+Tested in-game and verified working in multiplayer on MeitouClient 0.43.0 by the maintainer. Basic compatibility checks also passed against 0.43.0.
+
 ## Build and checks
 
 From this directory:
 
 ```powershell
-./build.ps1 -MeitouRuntimePath 'I:\.other.games\_kenshi_meitou\versions\0.35.0'
+./build.ps1 -MeitouRuntimePath 'I:\.other.games\_kenshi_meitou\versions\0.43.0'
 # Optional: run the existing checks too.
-./build.ps1 -MeitouRuntimePath 'I:\.other.games\_kenshi_meitou\versions\0.35.0' -Check
+./build.ps1 -MeitouRuntimePath 'I:\.other.games\_kenshi_meitou\versions\0.43.0' -Check
 ```
 
 Requires .NET 11. Change the runtime path to the compatible installed version you are targeting. The build does not replace the shipped DLL or installed game files. See [docs/BUILD.md](docs/BUILD.md) for outputs, portable SDK selection and the optional barrel data builder.
