@@ -13,6 +13,8 @@ static class Program{
 static void Main(){AssemblyLoadContext.Default.Resolving+=(_,n)=>{string p=Path.Combine(Environment.GetEnvironmentVariable("MEITOU_RUNTIME")!,n.Name+".dll");return File.Exists(p)?AssemblyLoadContext.Default.LoadFromAssemblyPath(p):null;};Run();}
 static void Check(bool ok,string detail){if(!ok)throw new Exception(detail);Console.WriteLine("PASS: "+detail);}
 [MethodImpl(MethodImplOptions.NoInlining)] static void Run(){
+var settings=new BarrelSettings();
+UniformCleaning.Install(new Harmony("sbdg.lostproperty.uniform.checks"),settings);
 BarrelTransfers.Install(new Harmony("sbdg.lostproperty.checks"));
 using var world=new World(new WorldSettings{Seed=7,PublishSnapshots=false},new OpenGroundWalkability((_,_)=>300),[]);world.Player.Faction=0;
 typeof(PlayerRoster).GetMethod("AddFaction",BindingFlags.NonPublic|BindingFlags.Instance)!.Invoke(world.Players,[1]);
@@ -34,6 +36,26 @@ var other=Box("normal","1459-gamedata.base",1,new Inventory(2,2){StackBonusMult=
 var fresh=Box("fresh",BarrelTransfers.BuildingId,1,new Inventory(2,2){StackBonusMult=25});var full=Item(2,9);source.Items.Add(full);Deposit(fresh,source,full);Check(fresh.Contents!.Items.Single().StolenFrom==-1&&!source.Items.Contains(full),"complete deposit is cleaned for a non-seat-zero faction");
 var theft=typeof(World).Assembly.GetType("Meitou.Simulation.Player.HeldItemTheft")!;var markFor=theft.GetMethod("MarkFor",BindingFlags.NonPublic|BindingFlags.Static)!;var held=new HeldItem{Item=Item(1,9),From=ItemOwner.Nowhere,Section="main"};var mark=(StolenMark)markFor.Invoke(null,[world,world.Players.Seat(0)!,held,null,false,fresh.Id])!;Check(mark==StolenMark.None&&held.Item.StolenFrom==9,"drag chooses clean arriving mark without mutating held remainder");
 var retrieved=new Inventory(8,10){StackBonusMult=25};Check(retrieved.Add(fresh.Contents.Items.Single())&&retrieved.Items.Single().Mark==StolenMark.None,"retrieved item retains clean ownership mark");
+var uniformBox=Box("uniform",BarrelTransfers.BuildingId,1,new Inventory(1,1){StackBonusMult=25});
+var uniformItem=Item(1,9);uniformItem.Uniform="test-faction";source.Items.Add(uniformItem);
+Deposit(uniformBox,source,uniformItem);Check(uniformBox.Contents!.Items.Single().Uniform=="test-faction","uniform tags preserved by default");
+uniformBox.Contents.Items.Clear();settings.RemoveUniformTags=true;
+var uniformStack=Item(30,9);uniformStack.Uniform="test-faction";source.Items.Add(uniformStack);
+Deposit(uniformBox,source,uniformStack);Check(uniformBox.Contents.Items.Single().Uniform==""&&uniformStack.Uniform=="test-faction"&&uniformStack.Quantity==5,"uniform cleaning only affects deposited units; leftovers retain uniform");
+Deposit(uniformBox,source,uniformStack);Check(uniformStack.Uniform=="test-faction","refused deposit preserves uniform tag");
+var ordinaryUniform=Item(1,9);ordinaryUniform.Uniform="test-faction";source.Items.Add(ordinaryUniform);
+Deposit(other,source,ordinaryUniform);Check(ordinaryUniform.Uniform=="test-faction","uniform option does not affect other containers");
+var dragItem=Item(1,9);dragItem.Uniform="test-faction";
+var dragHeld=new HeldItem{Item=dragItem,From=ItemOwner.Nowhere,Section="main"};
+markFor.Invoke(null,[world,world.Players.Seat(0)!,dragHeld,null,false,fresh.Id]);
+Check(dragItem.Uniform=="","drag deposit clears the arriving uniform tag");
+var restore=typeof(UniformCleaning).GetMethod("DragDone",BindingFlags.NonPublic|BindingFlags.Static)!;
+restore.Invoke(null,[new UniformCleaning.DragState(world,dragItem,"test-faction",fresh.Id)]);
+Check(dragItem.Uniform=="test-faction","drag leftovers or rejected placement retain the original uniform");
+dragItem.Uniform="";fresh.Contents.Items.Add(dragItem);
+restore.Invoke(null,[new UniformCleaning.DragState(world,dragItem,"test-faction",fresh.Id)]);
+Check(dragItem.Uniform=="","completed drag deposit retains its cleaned uniform state");
+settings.RemoveUniformTags=false;
 var path=Path.Combine(Environment.GetEnvironmentVariable("BARREL_PACKAGE")!,"MeitouLostPropertyBarrel.mod");var data=FcsReader.ReadFile(path);var b=data.Records.Single(r=>r.StringId==BarrelTransfers.BuildingId);Check(b.Ints["storage size width"]==22&&b.Ints["storage size height"]==24&&b.Floats["stackable bonus mult"]==25&&b.References["parts"].Single().TargetStringId=="653-gamedata.base"&&b.References["functionality"].Single().TargetStringId=="1518-gamedata.base","generated FCS data has Barrel A parts, resource storage, 22x24 grid and 25x stacking");
 }
 }

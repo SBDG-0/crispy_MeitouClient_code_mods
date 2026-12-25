@@ -12,6 +12,9 @@ public sealed class LostPropertyMod : IMod
 {
     public void Initialize(ModContext context)
     {
+        var settings = new BarrelSettings();
+        context.AddSettings(settings);
+        UniformCleaning.Install(context.Harmony, settings);
         BarrelTransfers.Install(context.Harmony);
         context.AddSystem("manual-deposits", _ => new BarrelDepositFilter(), SystemAnchor.End);
         context.Log("Lost Property Barrel ready: cleans successful deposits into its own player-owned storage only.");

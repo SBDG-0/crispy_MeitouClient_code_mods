@@ -15,16 +15,18 @@ Editable source and build support for [MeitouLostPropertyBarrel](../README.md). 
 
 Local release ZIPs are in repository-root `.releases/`, outside the mod folders and ignored by Git.
 
-Tested in multiplayer on MeitouClient 0.43.0.
+Tested in-game on MeitouClient 0.49.1.
+
+Version 1.0.2 adds disabled-by-default uniform cleaning for successful deposits. The authoritative host/server setting applies in multiplayer.
 
 ## Build and checks
 
 From this directory:
 
 ```powershell
-./build.ps1 -MeitouRuntimePath 'I:\.other.games\_kenshi_meitou\versions\0.43.0'
+./build.ps1 -MeitouRuntimePath 'I:\.other.games\_kenshi_meitou\versions\0.49.1'
 # Optional: run the existing checks too.
-./build.ps1 -MeitouRuntimePath 'I:\.other.games\_kenshi_meitou\versions\0.43.0' -Check
+./build.ps1 -MeitouRuntimePath 'I:\.other.games\_kenshi_meitou\versions\0.49.1' -Check
 ```
 
 Requires .NET 11. Change the runtime path to the compatible installed version you are targeting. The build does not replace the shipped DLL or installed game files. See [docs/BUILD.md](docs/BUILD.md) for outputs, portable SDK selection and the optional barrel data builder.
