@@ -35,11 +35,11 @@ public sealed class DisplaySettings
     [Setting("Recent training rows", Min = 1, Max = 2)]
     public int MaxRows { get; set; } = 2;
     [Setting("Minimum XP gain (%)", Min = 0, Max = 100, Step = 0.25)]
-    public float MinPercent { get; set; } = 1;
+    public float MinPercent { get; set; } = 5;
     [Setting("XP collection interval (seconds)", Min = 0.1, Max = 60, Step = 0.1)]
-    public float AnnounceEverySeconds { get; set; } = 1;
+    public float AnnounceEverySeconds { get; set; } = 5;
     [Setting("XP text cooldown (seconds)", Hint = "Minimum real-time gap between blue labels for each character. Gains accumulate during the cooldown. Gold level-ups stay immediate; multiple labels may remain visible.", Min = 0, Max = 30, Step = 0.25)]
-    public float XpTextCooldown { get; set; } = 2;
+    public float XpTextCooldown { get; set; } = 10;
     [Setting("Recent training lifetime (seconds)", Min = 1, Max = 3600)]
     public float RecentSeconds { get; set; } = 120;
     [Setting("Selected characters only", Hint = "Only show floating text for selected characters. Hidden gains are not replayed later.")]

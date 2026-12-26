@@ -14,7 +14,7 @@ Gameplay and quality-of-life code mods for [MeitouClient](https://github.com/Vlc
 
 | Mod | What it does | Requirements | Steam Workshop |
 |---|---|---|---|
-| [Cannibalism Port](MeitouCannibalismPort/README.md) | Lets multiple characters eat the same victim, including in cooperative multiplayer. | Meitou 0.30.2+; standalone replacement. | [Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3856990942) |
+| [Cannibalism Port](MeitouCannibalismPort/README.md) | Lets multiple characters eat the same victim or corpse, including in cooperative multiplayer. | Meitou 0.30.2+; standalone replacement. | [Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3856990942) |
 | [Lost Property Barrel](MeitouLostPropertyBarrel/README.md) | Removes stolen tags from deposited goods. Barrel A appearance, 22×24 storage, 25× stacking, optional uniform-tag removal and no automatic deposits in Meitou; build under Camping using two Wooden Bowls. | Meitou 0.33.0+; research Item Storage to build it. | [Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3858490681) |
 | [Nitoryu Port](MeitouNitoryuPort/README.md) | Adds multiplayer dual-wield controls, with two persistent, adjustable inventory buttons and NUE compatibility. | Meitou 0.31.1+ and the original [Nitoryu: Dual Wielding](https://steamcommunity.com/sharedfiles/filedetails/?id=3812165089) enabled for its data and assets. | [Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3857167195) |
 | [Skill Level Up Info Port](MeitouSkillLevelUpInfoPort/README.md) | Shows gold level-ups and blue XP gains near characters, with optional recent-training bars. | Meitou 0.33.0+; standalone replacement. | [Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3857956556) |
@@ -22,9 +22,11 @@ Gameplay and quality-of-life code mods for [MeitouClient](https://github.com/Vlc
 
 The listed versions are each package’s declared minimum. All five mods passed basic builds and regression checks against installed Meitou 0.43.0 and are confirmed working in multiplayer.
 
-Tested in multiplayer on MeitouClient 0.43.0.
+Cannibalism 1.0.1 (including corpse eating), Sparring 0.6.2 and Skill Level Up Info 1.0.3 are tested in multiplayer on Meitou 0.51.0.
 
 Lost Property Barrel 1.0.2, including optional uniform-tag removal, is tested in-game on MeitouClient 0.49.1.
+
+Nitoryu 1.1.3 fixes the missing second blade on newer Meitou versions. Tested in-game on Meitou 0.51.0.
 
 ## Installation
 

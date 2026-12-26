@@ -14,6 +14,7 @@ state.Observe(20.02f,19,2);Check(state.Take(3,0,.1f)==0,"decreases do not notify
 state=new SkillState();state.Observe(10,10.02f,0);Check(state.Take(2,1,1,false)==0&&state.Pending>0,"cooldown keeps accumulated XP instead of dropping it");state.Observe(10.02f,10.05f,2);Check(state.Take(3,1,1)==1,"cooldown releases combined XP after the gap");
 state=new SkillState();state.Observe(10.99f,11.01f,0);Check(state.Take(0,100,60,false)==2,"gold level-up bypasses blue cooldown");
 var feed=new GainFeed("world",[new(1,new CharacterId(3,1),2,23.9f,24.1f)]);var codec=new GainCodec();using var stream=new MemoryStream();using(var writer=new BinaryWriter(stream,System.Text.Encoding.UTF8,true))codec.Write(writer,feed);stream.Position=0;var copy=codec.Read(new BinaryReader(stream));Check(copy.World==feed.World&&copy.Changes.SequenceEqual(feed.Changes),"multiplayer gain feed round-trips");
+var defaults=new DisplaySettings();Check(defaults.FloatingLabels&&defaults.LevelUpLabels&&defaults.MinPercent==5&&defaults.AnnounceEverySeconds==5&&defaults.XpTextCooldown==10,"blue XP stays enabled with quieter defaults");
 var settings=new DisplaySettings();var display=new Display(settings,_=>{});
 var native=NativeFloaterRenderer.Control(new(1,"Athletics 24",true,new Vector2(100,200),.8f,1),1);
 Check(native.Type=="TextBox"&&native.Bounds.X==100&&native.Properties["FontName"]=="Kenshi_FloaterFont_Medium"&&native.Pickable==false,"same raw TextBox/font path as damage numbers");

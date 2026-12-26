@@ -72,7 +72,28 @@ static class Program
         var file=new FcsFile(); file.Records.Add(weaponRecord); db.Apply(file,"fixture.mod");
         var data=PopulationData.Create(db,[]);
         var config=NitoryuConfig.Load(db,null,_=>{}); var settings=new NitoryuSettings();
-        var text=NitoryuText.Load(null,"en","en",_=>{}); var bridge=new SettingsBridge(settings,config); bridge.Seed();
+        Check(ArmsHook.Install(new HarmonyLib.Harmony("nitoryu.pose-compatibility-check"),config),
+            "actual renderer pose hooks install without removed layer fields");
+        var lanes=typeof(Meitou.Data.Characters.PoseScratch).Assembly.GetType("Meitou.Data.Characters.BoneLanes",true)!;
+        int packedSize=(int)lanes.GetMethod("SizeOf")!.Invoke(null,[17])!;
+        var packed=new float[packedSize];
+        var rotations=Enumerable.Repeat(System.Numerics.Quaternion.Identity,17).ToArray();
+        var positions=Enumerable.Range(0,17).Select(i=>new System.Numerics.Vector3(i,i+1,i+2)).ToArray();
+        PackedPoseBridge.Write(packed,rotations,positions);
+        var unpacked=PackedPoseBridge.Read(packed,17);
+        Check(unpacked.Positions.SequenceEqual(positions)&&unpacked.Rotations.SequenceEqual(rotations),
+            "current packed bone transforms round-trip across a lane boundary");        var fakeRenderer=new PreparationRenderer();
+        var fakeLook=(Meitou.Data.Characters.CharacterAppearance)RuntimeHelpers.GetUninitializedObject(typeof(Meitou.Data.Characters.CharacterAppearance));
+        OffHandLook.BindRenderer(typeof(PreparationRenderer));
+        Check(!OffHandLook.Prepared(fakeRenderer,fakeLook),"not-yet-loaded second blade waits");
+        fakeRenderer._content.Ready=true;
+        Check(OffHandLook.Prepared(fakeRenderer,fakeLook) && fakeRenderer._content.Urgent && fakeRenderer.Warms==0,
+            "prepared second blade becomes drawable before GPU upload with optional Fetched arguments");
+        var rendererType=typeof(UiHost).Assembly.GetType("Meitou.Game.Rendering.Characters.CharacterRenderer",true)!;
+        OffHandLook.BindRenderer(rendererType);
+        Check(typeof(OffHandLook).GetField("s_fetched",BindingFlags.Static|BindingFlags.NonPublic)!.GetValue(null) is MethodInfo,
+            "actual current Fetched signature resolves");
+        Console.WriteLine("PASS: pose hook installation and second-blade preparation transition");        var text=NitoryuText.Load(null,"en","en",_=>{}); var bridge=new SettingsBridge(settings,config); bridge.Seed();
         var session=new NitoryuSession(config,new Pairs(db,data.Combat,config),new NpcRules(db,config),
             new ModSkill("nitoryu.ambidexterity","Dual Wielding",SkillColumn.Weapons){Start=-1},default,data,db,settings,_=>{},(s,_)=>s,text,bridge);
         var system=new NitoryuSystem(session);
@@ -192,4 +213,18 @@ static class Program
         }
         Console.WriteLine("PASS: both controls stay visible at the full slot edge for all four toggle combinations");
     }
+}
+
+sealed class PreparationRenderer
+{
+    public readonly PreparationContent _content=new();
+    public int Warms;
+    public bool IsPrepared(Meitou.Data.Characters.CharacterAppearance look)=>false;
+    public void Warm(Meitou.Data.Characters.CharacterAppearance look,bool urgent,bool close)=>Warms++;
+}
+sealed class PreparationContent
+{
+    public bool Ready,Urgent;
+    public bool Fetched(Meitou.Data.Characters.CharacterAppearance look,bool urgent=false,bool withHair=false)
+    { Urgent=urgent;return Ready; }
 }

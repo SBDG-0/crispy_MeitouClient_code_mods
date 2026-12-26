@@ -2,11 +2,11 @@
 
 ## Description
 
-A local replacement for the Meitou Nitoryu code port, with working multiplayer inventory toggles and synchronized dual-wield presentation. Based on the installed dxseba Nitoryu port with basic build and regression checks passing against MeitouClient 0.43.0. Tested in multiplayer.
+A local replacement for the Meitou Nitoryu code port, with working multiplayer inventory toggles and synchronized dual-wield presentation. Based on the installed dxseba Nitoryu port with basic build and regression checks passing against MeitouClient 0.51.0. Tested in multiplayer.
 
-**Version:** 1.1.2
+**Version:** 1.1.3
 
-Tested in multiplayer on MeitouClient 0.43.0.
+Tested in multiplayer on MeitouClient 0.51.0.
 
 ## Installation
 
@@ -23,9 +23,12 @@ Open your character's inventory. Both controls stay next to each other, even whe
 
 The original pairing rules still apply. Ineligible pairs and unsupported two-handed weapons do not become dual-wieldable. The inventory-button master setting controls the whole group; the old weapon-dependent hiding and separate any-weapon visibility setting no longer hide individual controls.
 
-Version 1.1.2 button visibility and size settings have been verified in-game with both NUE and regular Meitou. Existing multiplayer command and state checks also pass against Meitou 0.43.0.
+Version 1.1.2 button visibility and size settings have been verified in-game with both NUE and regular Meitou. Existing multiplayer command and state checks also pass against Meitou 0.51.0.
 
 ## Changes
+
+- **1.1.3:** fixes the missing second blade and restores the pose hooks on newer Meitou versions. Tested in-game on Meitou 0.51.0.
+
 
 - Registers stance and any-weapon requests for multiplayer transport and checks character ownership and squad control on the server.
 - Sends authoritative button, second-blade, arm-pose, stat-panel and mark state to clients.

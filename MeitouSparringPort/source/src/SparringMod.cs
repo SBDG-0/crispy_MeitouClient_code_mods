@@ -18,6 +18,13 @@ public sealed class SparringMod : IMod
 
     internal static void ResetDraft() { }
 
+    internal static volatile WorldSnapshot? Shown;
+
+    // Other player factions use Meitou's consent-based Offer to spar instead.
+    internal static bool SameFaction(CharacterSnapshot target, IReadOnlyList<CharacterId> selected) =>
+        Shown is { } snapshot && target.Faction == snapshot.Viewer.Faction
+        && selected.All(id => snapshot.Characters.Any(c => c.Id == id && c.Faction == target.Faction));
+
     /// <inheritdoc/>
     public void Initialize(ModContext c)
     {
@@ -31,6 +38,7 @@ public sealed class SparringMod : IMod
         Multiplayer.Register(c);
         SquadsSparButton.Register(c);
         c.AddUi(new MenuRows());
+        c.AddFrame(frame => Shown = frame.Snapshot);
         c.AddDebugCommand("Sparring: status", _ => SparSystem.Current?.Status() ?? Multiplayer.Status);
         c.Log($"ready {c.Manifest.Version}: {SparOptions.Current.Describe()}");
     }
@@ -59,7 +67,7 @@ public sealed class SparringMod : IMod
 
         if (target.Down || target.Imprisoned || !target.CarriedBy.IsNone || target.Body is not { Dead: false }) return [];
 
-        if (selected.Count != 1 || !view.Ready) return [];
+        if (selected.Count != 1 || !view.Ready || !SameFaction(target, selected)) return [];
         return [new UiMenuVerb("Spar", () => context.Enqueue(new SparCommand(selected[0], id) { Tick = context.Tick }))];
     }
     sealed class MenuRows : IUiExtension

@@ -1,5 +1,13 @@
 # Nitoryu multiplayer repair — 2026-12-16
 
+## 1.1.3 — second-blade rendering compatibility
+
+- Uses the active character renderer and accepts optional trailing arguments in the engine's asset-readiness method, allowing a prepared blade look to be submitted for drawing.
+- Captures animation layers from PoseScratch instead of removed renderer layer fields. Supports current packed bone transforms through the engine's layout accessors.
+- Keeps the existing dual-wield simulation, XP, inventory controls and save keys.
+
+Tested in-game on Meitou 0.51.0: the second blade is visible again. Focused checks cover hook installation, asset readiness, packed-transform round trips and existing multiplayer behavior.
+
 ## 1.1.2 — NUE compatibility and live button sizing
 
 - Rebuilds the extension controls after NUE finishes its native inventory layout, preserving action and hit-test registration.

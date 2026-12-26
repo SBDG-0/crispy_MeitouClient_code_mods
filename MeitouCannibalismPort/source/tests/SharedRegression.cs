@@ -56,6 +56,19 @@ static class SharedRegression
                 Console.WriteLine($"PASS: {(cage ? "cage" : "ground")} concurrent jobs, clips, individual feeding, cancellation, late join and target removal");
             }
 
+            using (var rig = new Rig(false))
+            {
+                var cold = rig.Cold(rig.Victim);
+                typeof(MedicalState).GetProperty("Dead")!.SetValue(cold.Medical, true);
+                Check(cold.Medical!.Dead, "corpse fixture");
+                rig.Order(rig.A, rig.B);
+                rig.World.RunTicks(30);
+                Check(rig.Captives.Jobs.Count == 2 && rig.Captives.Jobs.All(j => j.Phase == CaptivePhase.Work), "both eaters work on corpse");
+                Check(rig.Cold(rig.A).ActionClip == "eat" && rig.Cold(rig.B).ActionClip == "eat", "corpse eating animations");
+                Check(rig.Cold(rig.A).Medical!.Hunger > 1 && rig.Cold(rig.B).Medical!.Hunger > 1, "corpse feeds each eater");
+                Console.WriteLine("PASS: two characters eat an already-dead victim and both regain hunger");
+            }
+
             using (var one = new Rig(false))
             using (var two = new Rig(false))
             {

@@ -62,11 +62,8 @@ static class OffHandLook
         s_parts = AccessTools.Field(typeof(CharacterAppearance), "<Parts>k__BackingField");
         s_points = AccessTools.Field(typeof(CharacterAppearance), "<AttachmentPoints>k__BackingField");
         var renderer = AccessTools.TypeByName("Meitou.Game.Rendering.Characters.CharacterRenderer");
-        s_prepared = renderer is null ? null : AccessTools.Method(renderer, "IsPrepared");
-        s_warm = renderer is null ? null : AccessTools.Method(renderer, "Warm");
-        s_content = renderer is null ? null : AccessTools.Field(renderer, "_content");
+        if (renderer is not null) BindRenderer(renderer);
         var content = AccessTools.TypeByName("Meitou.Game.Rendering.Characters.CharacterContent");
-        s_fetched = content is null ? null : AccessTools.Method(content, "Fetched", [typeof(CharacterAppearance), typeof(bool)]);
         if (world is null || s_host is null || s_parts is null || s_points is null || s_prepared is null || s_warm is null || Clone is null)
         {
             context.LogError("HiddenHatLooks.WorldLook or the look's members not found: the second blade is drawn sheathed");
@@ -157,13 +154,38 @@ static class OffHandLook
     static bool Ready(object looks, CharacterAppearance look)
     {
         var host = s_host!.GetValue(looks);
-        var gpu = host is null ? null : Traverse.Create(host).Field("Gpu").GetValue();
-        var characters = gpu is null ? null : Traverse.Create(gpu).Field("Characters").GetValue();
-        if (characters is null) return false;
+        var characters = host is null ? null : AccessTools.Property(host.GetType(), "ActiveCharacters")?.GetValue(host);
+        if (characters is null && host is not null)
+        {
+            var gpu = Traverse.Create(host).Field("Gpu").GetValue();
+            characters = gpu is null ? null : Traverse.Create(gpu).Field("Characters").GetValue();
+        }
+        return characters is not null && Prepared(characters, look);
+    }
+
+    internal static void BindRenderer(Type renderer)
+    {
+        s_prepared = AccessTools.Method(renderer, "IsPrepared", [typeof(CharacterAppearance)]);
+        s_warm = AccessTools.Method(renderer, "Warm");
+        s_content = AccessTools.Field(renderer, "_content");
+        s_fetched = s_content?.FieldType.GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+            .SingleOrDefault(m => m.Name == "Fetched" && m.GetParameters() is var p && p.Length >= 2
+                && p[0].ParameterType == typeof(CharacterAppearance) && p[1].ParameterType == typeof(bool)
+                && p.Skip(2).All(v => v.HasDefaultValue));
+    }
+
+    internal static bool Prepared(object characters, CharacterAppearance look)
+    {
         if (s_prepared!.Invoke(characters, [look]) is true) return true;
-
-        if (s_content?.GetValue(characters) is { } content && s_fetched is not null) return s_fetched.Invoke(content, [look, true]) is true;
-
+        if (s_content?.GetValue(characters) is { } content && s_fetched is { } fetched)
+        {
+            var parameters = fetched.GetParameters();
+            var args = new object?[parameters.Length];
+            args[0] = look;
+            args[1] = true;
+            for (int i = 2; i < args.Length; i++) args[i] = parameters[i].DefaultValue;
+            return fetched.Invoke(content, args) is true;
+        }
         s_warm!.Invoke(characters, [look, false, false]);
         return false;
     }

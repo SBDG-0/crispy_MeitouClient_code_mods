@@ -2,9 +2,9 @@
 
 Displays Skill Level Up Info-style floating notifications near your controllable characters: gold reached levels and pale-blue accumulated XP gains. Text follows the character's world position, rises and fades like damage numbers, rather than appearing as corner toasts.
 
-**Version:** 1.0.2
+**Version:** 1.0.3
 
-Tested in multiplayer on MeitouClient 0.43.0.
+Tested in multiplayer on MeitouClient 0.51.0.
 
 ## Installation
 
@@ -20,7 +20,7 @@ Normal Meitou snapshots only carry detailed trained skills for selected/inspecte
 
 ## Settings
 
-Open Settings > Mods > this mod. Gold whole-level text, blue fractional-XP text, and recent-training bars have independent toggles. Defaults follow Skill Level Up Info: all three enabled, two recent rows, 1% accumulated gain, one-second collection interval and 120-second recent activity lifetime. Whole levels appear without waiting for the fractional threshold or interval. Simultaneous skills merge into up to four lines plus an overflow count. The final reached level is displayed when several levels are gained together.
+Open Settings > Mods > this mod. Gold whole-level text, blue fractional-XP text, and recent-training bars have independent toggles. Defaults keep all three enabled, with two recent rows, a 5% minimum accumulated XP gain, a five-second collection interval, a ten-second blue-text cooldown per character and a 120-second recent activity lifetime. Gains accumulate during the cooldown; multiple labels may remain visible. Existing saved settings are preserved; adjust these values in Mod Settings to use the quieter defaults. Whole levels appear without waiting for the fractional threshold or interval. Simultaneous skills merge into up to four lines plus an overflow count. The final reached level is displayed when several levels are gained together.
 
 Selected characters only restricts floating labels without replaying hidden gains after selection changes. Text duration, scale, torso-anchor height and hiding with the HUD are adjustable. Show floating preview displays sample gold and blue text on a selected character after closing Settings. Log reached levels writes to Meitou's log, rather than creating corner notification boxes.
 
@@ -32,9 +32,9 @@ Tracks the 33 normal trained skill fields; temporary equipment/injury modifiers,
 
 Current C# source, focused checks and build instructions are in [source/README.md](source/README.md). Build with .NET 11:
 
-`./source/build.ps1 -MeitouRuntimePath "I:\.other.games\_kenshi_meitou\versions\0.43.0"`
+`./source/build.ps1 -MeitouRuntimePath "I:\.other.games\_kenshi_meitou\versions\0.51.0"`
 
-Basic checks cover immediate whole-level notifications, fractional thresholds, decreases, gain-feed serialization and the floating label node. Build and basic checks passed against installed Meitou 0.43.0. Focused checks cover retained XP during cooldown, immediate gold levels, raw native-style controls, multiple labels, current draw-pass projection, pausing and fast-speed lifetime. Native drawing integration uses isolated Harmony hooks and requires the built-in DamageFloaters layout from Meitou 0.33.0. Tested in multiplayer.
+Basic checks cover immediate whole-level notifications, fractional thresholds, decreases, gain-feed serialization and the floating label node. Build and basic checks passed against installed Meitou 0.51.0. Focused checks cover retained XP during cooldown, immediate gold levels, raw native-style controls, multiple labels, current draw-pass projection, pausing and fast-speed lifetime. Native drawing integration uses isolated Harmony hooks and requires the built-in DamageFloaters layout from Meitou 0.33.0. Tested in multiplayer.
 
 ## Credits and license
 

@@ -1,7 +1,7 @@
 # Shared eating implementation - 2026-12-15
 
-Variant: dxseba.cannibalism.shared, version 1.0.0, MeitouCannibalismPort.mod.
-Built and tested against the installed MeitouClient stable 0.30.2 assemblies.
+Variant: dxseba.cannibalism.shared, version 1.0.1, MeitouCannibalismPort.mod.
+Built and tested against the installed MeitouClient stable 0.51.0 assemblies.
 
 The port still sends the registered EatAliveOrder to the authoritative world,
 where CannibalismSystem gives each eater native task 220. SharedEating installs
@@ -35,8 +35,12 @@ Regression executable uses actual stable assemblies and game-supplied Harmony:
 - preserves non-eating and NPC reservations, and disabled-mod exclusivity;
 - retains command wire round-trip, connection seat and bounded-payload tests.
 
-All checks passed on 0.30.2. Interactive multiplayer rendering, real navmesh
-crowding and a live host/client session still need in-game verification.
+Basic checks passed against Meitou 0.51.0, including two eaters feeding on an
+already-dead victim. Tested in multiplayer on Meitou 0.51.0.
+
+The context menu accepts dead organic targets on the ground as well as
+unconscious targets and living cage occupants. Carried or caged corpses must
+be placed on the ground first.
 
 The previous source tree, distributable and live Kenshi/mods/Cannibalism copy
 are preserved. The new package declares the old manifest id incompatible. It

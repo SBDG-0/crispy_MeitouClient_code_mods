@@ -51,7 +51,7 @@ sealed class EatAliveMenu : IUiExtension
         registration.AddMenuVerbs(CageVerbs);
     }
 
-    static IEnumerable<UiMenuVerb> Verbs(CharacterSnapshot victim, IReadOnlyList<CharacterId> selected, Func<long> tick,
+    internal static IEnumerable<UiMenuVerb> Verbs(CharacterSnapshot victim, IReadOnlyList<CharacterId> selected, Func<long> tick,
         Action<SimCommand> enqueue)
     {
         if (!CannibalismMod.Settings.Enabled || !Edible(victim)) return [];
@@ -80,10 +80,13 @@ sealed class EatAliveMenu : IUiExtension
     }
 
     /// <summary>
-    /// A living body that is out cold or held in a cage or torture device, as the original's row (carried, robots and beds included: the
+    /// A corpse on the ground, or a living body out cold or held in a cage or torture device (robots and beds included: the
     /// game's task 220 decides, and refuses a target it cannot eat).
     /// </summary>
-    static bool Edible(CharacterSnapshot target) => target.Body is { Dead: false } body && (body.Unconscious || target.Imprisoned);
+    internal static bool Edible(CharacterSnapshot target) => target.Body is { Dead: true }
+        ? !target.Imprisoned && target.CarriedBy.IsNone
+        : target.Imprisoned || target.Body is { Unconscious: true }
+            || target.Down && !target.Standing && target.CarriedBy.IsNone;
 }
 
 /// <summary><paramref name="Eaters"/> eat <paramref name="Target"/> alive.</summary>

@@ -35,7 +35,8 @@ static class ArmsHook
     static AccessTools.FieldRef<PoseScratch, SkeletonRig>? s_rig;
     static AccessTools.FieldRef<PoseScratch, Vector3[]>? s_pos;
     static AccessTools.FieldRef<PoseScratch, Quaternion[]>? s_rot;
-    static FieldInfo? s_key, s_layerStart, s_layerCount;
+    static FieldInfo? s_key;
+    static AccessTools.FieldRef<PoseScratch, float[]>? s_local;
     static NitoryuConfig? s_config;
     static ModContext? s_context;
     static int s_failed, s_poses;
@@ -59,32 +60,44 @@ static class ArmsHook
             return;
         }
 
+        if (!Install(context.Harmony, config))
+            context.LogError("Renderer pose hooks unavailable: the second blade takes the fixed grip");
+    }
+
+    internal static bool Install(Harmony harmony, NitoryuConfig config)
+    {
+        s_config = config;
         var renderer = AccessTools.TypeByName("Meitou.Game.Rendering.Characters.CharacterRenderer");
         var repose = renderer is null ? null : AccessTools.Method(renderer, "Repose");
         var derive = AccessTools.Method(typeof(PoseScratch), "Derive");
+        var blend = AccessTools.Method(typeof(PoseScratch), "BlendLayers");
         var live = renderer is null ? null : AccessTools.Inner(renderer, "Live");
-        (s_key, s_layerStart, s_layerCount) = live is null ? (null, null, null)
-            : (AccessTools.Field(live, "Key"), AccessTools.Field(live, "LayerStart"), AccessTools.Field(live, "LayerCount"));
-        if (repose is null || derive is null || s_key is null || s_layerStart is null || s_layerCount is null || !Fields(renderer!))
-        {
-            context.LogError("CharacterRenderer.Repose or PoseScratch.Derive not found: pose engine off, the second blade takes the fixed grip");
-            return;
-        }
-
-        context.Harmony.Patch(repose, prefix: new HarmonyMethod(typeof(ArmsHook), nameof(ReposePrefix)),
+        s_key = live is null ? null : AccessTools.Field(live, "Key");
+        if (repose is null || derive is null || blend is null || s_key is null || !Fields(renderer!)) return false;
+        harmony.Patch(repose, prefix: new HarmonyMethod(typeof(ArmsHook), nameof(ReposePrefix)),
             finalizer: new HarmonyMethod(typeof(ArmsHook), nameof(ReposeFinalizer)),
             transpiler: new HarmonyMethod(typeof(ArmsHook), nameof(ReposeTranspiler)));
-        context.Harmony.Patch(derive, prefix: new HarmonyMethod(typeof(ArmsHook), nameof(DerivePrefix)));
+        harmony.Patch(blend, prefix: new HarmonyMethod(typeof(ArmsHook), nameof(BlendPrefix)));
+        harmony.Patch(derive, prefix: new HarmonyMethod(typeof(ArmsHook), nameof(DerivePrefix)));
+        return true;
     }
 
     static bool Fields(Type renderer)
     {
-        if (AccessTools.Field(renderer, "_layers") is null || AccessTools.Field(renderer, "_motionSeconds") is null) return false;
+        if (AccessTools.Field(renderer, "_motionSeconds") is null) return false;
         if (AccessTools.Field(typeof(PoseScratch), "_rig") is null) return false;
 
         s_rig = AccessTools.FieldRefAccess<PoseScratch, SkeletonRig>("_rig");
-        s_pos = AccessTools.FieldRefAccess<PoseScratch, Vector3[]>("_pos");
-        s_rot = AccessTools.FieldRefAccess<PoseScratch, Quaternion[]>("_rot");
+        if (AccessTools.Field(typeof(PoseScratch), "_local") is not null)
+        {
+            s_local = AccessTools.FieldRefAccess<PoseScratch, float[]>("_local");
+            PackedPoseBridge.Bind();
+        }
+        else
+        {
+            s_pos = AccessTools.FieldRefAccess<PoseScratch, Vector3[]>("_pos");
+            s_rot = AccessTools.FieldRefAccess<PoseScratch, Quaternion[]>("_rot");
+        }
         return true;
     }
 
@@ -95,10 +108,6 @@ static class ArmsHook
     {
         yield return new CodeInstruction(OpCodes.Ldarg_1);
         yield return new CodeInstruction(OpCodes.Ldfld, s_key);
-        yield return new CodeInstruction(OpCodes.Ldarg_1);
-        yield return new CodeInstruction(OpCodes.Ldfld, s_layerStart);
-        yield return new CodeInstruction(OpCodes.Ldarg_1);
-        yield return new CodeInstruction(OpCodes.Ldfld, s_layerCount);
         yield return new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(ArmsHook), nameof(Begin)));
         foreach (var instruction in code) yield return instruction;
     }
@@ -108,9 +117,9 @@ static class ArmsHook
     #region Hooks
 
 #pragma warning disable IDE1006 // Harmony's injected parameter names
-    static void ReposePrefix(ActiveLayer[] ____layers, double ____motionSeconds)
+    static void ReposePrefix(double ____motionSeconds)
     {
-        s_layers = ____layers;
+        s_count = 0;
         s_now = ____motionSeconds;
         s_on = false;
     }
@@ -118,8 +127,17 @@ static class ArmsHook
     static Exception? ReposeFinalizer(Exception? __exception)
     {
         s_on = false;
-        s_layers = null;
+        s_count = 0;
         return __exception;
+    }
+
+    static void BlendPrefix(ReadOnlySpan<ActiveLayer> layers)
+    {
+        if (!s_on) return;
+        if (s_layers is null || s_layers.Length < layers.Length) s_layers = new ActiveLayer[layers.Length];
+        layers.CopyTo(s_layers);
+        s_start = 0;
+        s_count = layers.Length;
     }
 
     static void DerivePrefix(PoseScratch __instance)
@@ -141,9 +159,9 @@ static class ArmsHook
     /// <summary>
     /// The character the renderer is about to pose on this thread (called from <c>Repose</c>'s first instructions).
     /// </summary>
-    public static void Begin(long key, int start, int count)
+    public static void Begin(long key)
     {
-        (s_drawKey, s_start, s_count) = (key, start, count);
+        (s_drawKey, s_start, s_count) = (key, 0, 0);
         s_on = PoseRequests.Visible.Count > 0;
     }
 
@@ -169,7 +187,10 @@ static class ArmsHook
 
         var pose = States.AddOrUpdate(s_drawKey, _ => new ArmsPose(rig), (_, kept) => kept.Rig == rig ? kept : new ArmsPose(rig));
         var layers = s_layers is { } all && s_start >= 0 && s_start + s_count <= all.Length ? all.AsSpan(s_start, s_count) : [];
-        pose.Frame(s_rot!(scratch), s_pos!(scratch), request, s_now, new ArmsFrame(config, ArmsClips.Of(skeleton), layers));
+        var packed = s_local?.Invoke(scratch);
+        var (rotations, positions) = packed is null ? (s_rot!(scratch), s_pos!(scratch)) : PackedPoseBridge.Read(packed, skeleton.BoneCount);
+        pose.Frame(rotations, positions, request, s_now, new ArmsFrame(config, ArmsClips.Of(skeleton), layers));
+        if (packed is not null) PackedPoseBridge.Write(packed, rotations, positions);
         if (Interlocked.Increment(ref s_poses) % 4096 == 0) Forget(s_now);
     }
 

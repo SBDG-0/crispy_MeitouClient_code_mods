@@ -88,6 +88,18 @@ static class Program
         Multiplayer.Accept(Roundtrip());Check(Multiplayer.View!.Opponents.Count==0,"client clears ended spar");
         Console.WriteLine("PASS: replicated client stop menu and either participant stopping, including while paused");
 
+        typeof(CharacterSnapshot).GetProperty("Faction")!.SetValue(target,1);
+        typeof(CharacterSnapshot).GetProperty("Body")!.SetValue(target,new BodyStatus(1,1,1,false,false));
+        var lead=new CharacterSnapshot(a,null,default,0,[]);
+        typeof(CharacterSnapshot).GetProperty("Faction")!.SetValue(lead,1);
+        SparringMod.Shown=new WorldSnapshot(world.Tick,[lead,target]) { Viewer=new SeatView { Faction=1 } };
+        Check(SparringMod.Rows(context).Any(r=>r.Caption=="Spar"),"same-faction players retain direct spar menu");
+        typeof(CharacterSnapshot).GetProperty("Faction")!.SetValue(target,2);
+        Check(!SparringMod.Rows(context).Any(r=>r.Caption=="Spar"),"other clans use native spar offers without duplicate Spar");
+        SparringMod.Shown=null;
+        Check(!SparringMod.Rows(context).Any(r=>r.Caption=="Spar"),"no direct spar before client snapshot arrives");
+        Console.WriteLine("PASS: direct spar menu is restricted to viewer faction");
+
         var teams=Send(new TeamSparCommand([a,c],[b]){Tick=world.Tick},p1.Id);
         Check(gate.Admit(world,teams,out admitted)==CommandVerdict.Accepted,"team request admitted");
         world.Commands.Enqueue(admitted);world.ApplyPausedInterfaceCommands();
