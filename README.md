@@ -24,7 +24,7 @@ The listed versions are each package’s declared minimum. All five mods passed 
 
 Cannibalism 1.0.1 (including corpse eating), Sparring 0.6.2 and Skill Level Up Info 1.0.3 are tested in multiplayer on Meitou 0.51.0.
 
-Lost Property Barrel 1.0.2, including optional uniform-tag removal, is tested in-game on MeitouClient 0.49.1.
+Lost Property Barrel 1.0.3 fixes startup compatibility with newer Meitou versions. Tested in multiplayer on Meitou 0.56.0, including optional uniform-tag removal.
 
 Nitoryu 1.1.3 fixes the missing second blade on newer Meitou versions. Tested in-game on Meitou 0.51.0.
 

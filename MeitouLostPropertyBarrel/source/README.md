@@ -15,7 +15,9 @@ Editable source and build support for [MeitouLostPropertyBarrel](../README.md). 
 
 Local release ZIPs are in repository-root `.releases/`, outside the mod folders and ignored by Git.
 
-Tested in-game on MeitouClient 0.49.1.
+Tested in-game on MeitouClient 0.56.0.
+
+Version 1.0.3 supports both the newer faction-based and older seat-based `HeldItemTheft.ClearsMarks` signatures, fixing startup on Meitou 0.56.0.
 
 Version 1.0.2 adds disabled-by-default uniform cleaning for successful deposits. The authoritative host/server setting applies in multiplayer.
 
@@ -24,9 +26,9 @@ Version 1.0.2 adds disabled-by-default uniform cleaning for successful deposits.
 From this directory:
 
 ```powershell
-./build.ps1 -MeitouRuntimePath 'I:\.other.games\_kenshi_meitou\versions\0.49.1'
+./build.ps1 -MeitouRuntimePath 'I:\.other.games\_kenshi_meitou\versions\0.56.0'
 # Optional: run the existing checks too.
-./build.ps1 -MeitouRuntimePath 'I:\.other.games\_kenshi_meitou\versions\0.49.1' -Check
+./build.ps1 -MeitouRuntimePath 'I:\.other.games\_kenshi_meitou\versions\0.56.0' -Check
 ```
 
 Requires .NET 11. Change the runtime path to the compatible installed version you are targeting. The build does not replace the shipped DLL or installed game files. See [docs/BUILD.md](docs/BUILD.md) for outputs, portable SDK selection and the optional barrel data builder.

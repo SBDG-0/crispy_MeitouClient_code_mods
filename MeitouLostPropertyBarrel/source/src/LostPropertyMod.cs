@@ -34,8 +34,11 @@ internal static class BarrelTransfers
         Type theft = AccessTools.TypeByName("Meitou.Simulation.Player.HeldItemTheft")
             ?? throw new MissingMemberException("HeldItemTheft");
         Type production = typeof(Meitou.Simulation.Production.ProductionSystem);
-        var clears = AccessTools.Method(theft, "ClearsMarks", [typeof(World), typeof(PlayerSeat), typeof(string)])
-            ?? throw new MissingMethodException("ClearsMarks(World, PlayerSeat, string)");
+        // Newer Meitou passes the acting faction directly; older releases pass its seat.
+        // Our prefix only reads world/site, so it supports either signature unchanged.
+        var clears = AccessTools.Method(theft, "ClearsMarks", [typeof(World), typeof(PlayerFaction), typeof(string)])
+            ?? AccessTools.Method(theft, "ClearsMarks", [typeof(World), typeof(PlayerSeat), typeof(string)])
+            ?? throw new MissingMethodException("Supported HeldItemTheft.ClearsMarks overload not found.");
         var container = AccessTools.Method(production, "PutInContainer") ?? throw new MissingMethodException("PutInContainer");
         var putGrid = AccessTools.Method(production, "PutInGrid") ?? throw new MissingMethodException("PutInGrid");
         // Patch the callee first so JIT compilation of the container wrapper cannot inline an unpatched transfer.

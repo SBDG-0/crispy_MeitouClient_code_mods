@@ -4,11 +4,11 @@
 
 A general-purpose storage barrel that removes stolen ownership tags from successfully deposited items in Kenshi and MeitouClient. Uses vanilla Barrel A’s model, with a 22×24 inventory and a 25× stacking multiplier.
 
-**Version:** 1.0.2
+**Version:** 1.0.3
 
 [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3858490681)
 
-Tested in-game on MeitouClient 0.49.1.
+Tested in-game on MeitouClient 0.56.0.
 
 ## Installation and use
 
@@ -30,17 +30,21 @@ In Meitou, enable **Remove faction uniform tags** in **Settings → Mods → Los
 
 The stable building string ID is `100-MeitouLostPropertyBarrel.mod`. Keep it unchanged after release so saves and code continue to identify the barrel. Exact inherited and adjusted FCS settings are listed in [FCS-settings.md](source/docs/FCS-settings.md).
 
-Editable C# source, the data builder and focused checks are in the [source folder](source/README.md). GitHub release downloads contain `MeitouLostPropertyBarrel-source-1.0.2.zip` instead; extract it into `source/` to use the source links and build instructions.
+Editable C# source, the data builder and focused checks are in the [source folder](source/README.md). GitHub release downloads contain `MeitouLostPropertyBarrel-source-1.0.3.zip` instead; extract it into `source/` to use the source links and build instructions.
 
 Build with .NET 11:
 
-`./source/build.ps1 -MeitouRuntimePath "I:\.other.games\_kenshi_meitou\versions\0.49.1"`
+`./source/build.ps1 -MeitouRuntimePath "I:\.other.games\_kenshi_meitou\versions\0.56.0"`
 
 The builder reads the user's vanilla game data via KENSHI_PATH, merges the normal base files and creates a two-record .mod patch. It does not redistribute vanilla meshes, collision files or textures.
 
+## Compatibility update
+
+Version 1.0.3 fixes a startup failure caused by Meitou changing the stolen-tag clearing method signature. The barrel's cleaning rules and settings are unchanged.
+
 ## Verification
 
-Tested in-game on MeitouClient 0.49.1, including the optional uniform-tag removal. Basic transfer checks passed on 0.47.1.
+Tested in-game on MeitouClient 0.56.0, including the optional uniform-tag removal. Basic transfer checks passed on Meitou 0.56.0, covering stolen-tag removal, optional uniform-tag removal, partial deposits, rejected deposits and the automatic-deposit block.
 
 ## Credits and license
 
