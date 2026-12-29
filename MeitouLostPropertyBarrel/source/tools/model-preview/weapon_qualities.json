@@ -1,0 +1,37 @@
+{
+  "02_Katana_Handle_Up": {
+    "quality": "Catun No.1",
+    "material": "LPB_Weapon_Catun1",
+    "texture_map": "data/items/weapons/tex/06_HI.dds",
+    "normal_map": "data/items/weapons/tex/06_n_HI.dds",
+    "source_record": "1058-gamedata.base"
+  },
+  "02_Katana_Handle_Up2": {
+    "quality": "Edge Type 3",
+    "material": "LPB_Weapon_Edge3",
+    "texture_map": "data/items/weapons/tex/14_HI.dds",
+    "normal_map": "data/items/weapons/tex/14_n_HI.dds",
+    "source_record": "1069-gamedata.base"
+  },
+  "03_Heavy_Hacker": {
+    "quality": "Mk II",
+    "material": "LPB_Weapon_MkII",
+    "texture_map": "data/items/weapons/tex/10_HI.dds",
+    "normal_map": "data/items/weapons/tex/10_n_HI.dds",
+    "source_record": "1067-gamedata.base"
+  },
+  "04_Club": {
+    "quality": "Rusting Blade",
+    "material": "LPB_Weapon_RustingBlade",
+    "texture_map": "data/items/weapons/tex/02_HI.dds",
+    "normal_map": "data/items/weapons/tex/02_n_HI.dds",
+    "source_record": "914-gamedata.base"
+  },
+  "05_Second_Katana": {
+    "quality": "Edge Type 1",
+    "material": "LPB_Weapon_Edge1",
+    "texture_map": "data/items/weapons/tex/12_HI.dds",
+    "normal_map": "data/items/weapons/tex/12_n_HI.dds",
+    "source_record": "1068-gamedata.base"
+  }
+}

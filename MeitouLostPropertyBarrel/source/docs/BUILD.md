@@ -30,7 +30,9 @@ The executable checks are in `tests/Tests.csproj`; they are not a `dotnet test` 
 
 ## Barrel data builder
 
-Only Lost Property Barrel has a data builder:
+Lost Property Barrel has a legacy data builder. It generates the original vanilla-barrel scaffold, not the current custom model or current construction cost. Do not use its output to replace the maintained `.mod`. For model updates, use [MODEL.md](MODEL.md).
+
+To generate the legacy scaffold for reference:
 
 ```powershell
 ./build.ps1 -MeitouRuntimePath 'I:\.other.games\_kenshi_meitou\versions\0.56.0' `

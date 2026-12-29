@@ -56,7 +56,21 @@ dragItem.Uniform="";fresh.Contents.Items.Add(dragItem);
 restore.Invoke(null,[new UniformCleaning.DragState(world,dragItem,"test-faction",fresh.Id)]);
 Check(dragItem.Uniform=="","completed drag deposit retains its cleaned uniform state");
 settings.RemoveUniformTags=false;
-var path=Path.Combine(Environment.GetEnvironmentVariable("BARREL_PACKAGE")!,"MeitouLostPropertyBarrel.mod");var data=FcsReader.ReadFile(path);var b=data.Records.Single(r=>r.StringId==BarrelTransfers.BuildingId);Check(b.Ints["storage size width"]==22&&b.Ints["storage size height"]==24&&b.Floats["stackable bonus mult"]==25&&b.References["parts"].Single().TargetStringId=="653-gamedata.base"&&b.References["functionality"].Single().TargetStringId=="1518-gamedata.base","generated FCS data has Barrel A parts, resource storage, 22x24 grid and 25x stacking");
+var package=Environment.GetEnvironmentVariable("BARREL_PACKAGE")!;
+var data=FcsReader.ReadFile(Path.Combine(package,"MeitouLostPropertyBarrel.mod"));
+var b=data.Records.Single(r=>r.StringId==BarrelTransfers.BuildingId);
+Check(b.Ints["storage size width"]==22&&b.Ints["storage size height"]==24&&b.Floats["stackable bonus mult"]==25&&b.References["functionality"].Single().TargetStringId=="1518-gamedata.base", "maintained FCS data retains resource storage, 22x24 grid and 25x stacking");
+Check(b.References["construction"].Single().Value0==4,"maintained construction requires four Wooden Bowls");
+Check(data.Records.Select(r=>r.StringId).Distinct().Count()==data.Records.Count,"model records have unique IDs");
+Check(b.References["parts"].Count==9,"custom model has nine mesh parts");
+foreach(var partRef in b.References["parts"]){
+ var part=data.Records.Single(r=>r.StringId==partRef.TargetStringId);
+ var mesh=part.Filenames["phs or mesh"].Replace('\\','/');
+ const string prefix="./mods/MeitouLostPropertyBarrel/";
+ Check(mesh.StartsWith(prefix,StringComparison.Ordinal)&&File.Exists(Path.Combine(package,mesh[prefix.Length..])),"referenced custom mesh is packaged: "+part.Name);
+ var material=data.Records.Single(r=>r.StringId==part.References["material"].Single().TargetStringId);
+ Check(material.Filenames["texture map"].Replace('\\','/').StartsWith("./data/",StringComparison.Ordinal),"material references installed Kenshi textures");
+}
 }
 }
 

@@ -2,9 +2,9 @@
 
 *Hippity hoppity, now it’s legitimate property.*
 
-A general-purpose storage barrel that removes stolen ownership tags from successfully deposited items in Kenshi and MeitouClient. Uses vanilla Barrel A’s model, with a 22×24 inventory and a 25× stacking multiplier.
+A general-purpose storage barrel that removes stolen ownership tags from successfully deposited items in Kenshi and MeitouClient. Features a custom arranged model of a barrel filled with weapons and armour, with a 22×24 inventory and a 25× stacking multiplier.
 
-**Version:** 1.0.3
+**Version:** 1.0.4
 
 [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3858490681)
 
@@ -14,7 +14,7 @@ Tested in-game on MeitouClient 0.56.0.
 
 Requires MeitouClient 0.33.0 or later. Put this folder in Kenshi/mods, enable MeitouLostPropertyBarrel.mod, and restart Meitou. In multiplayer, install the same package and load order on the host/server and clients.
 
-Research **Item Storage**, then build **Lost Property Barrel** under **CAMPING** using **2 Wooden Bowls**. Place it indoors or outdoors without creating a player outpost. Four access markers help with placement. No Fixcrate, RE_Kenshi or custom engine build is required.
+Research **Item Storage**, then build **Lost Property Barrel** under **CAMPING** using **4 Wooden Bowls**. Place it indoors or outdoors without creating a player outpost. Four access markers help with placement. No Fixcrate, RE_Kenshi or custom engine build is required.
 
 Deposit goods normally by dragging or quick transfer. Successful deposits into this player-owned barrel lose their stolen ownership tag before normal stacking. Partial leftovers and refused deposits retain their original marks. Retrieved goods keep their cleaned state; the ordinary game save records that state. Other containers and normal access/theft rules are unchanged.
 
@@ -30,13 +30,17 @@ In Meitou, enable **Remove faction uniform tags** in **Settings → Mods → Los
 
 The stable building string ID is `100-MeitouLostPropertyBarrel.mod`. Keep it unchanged after release so saves and code continue to identify the barrel. Exact inherited and adjusted FCS settings are listed in [FCS-settings.md](source/docs/FCS-settings.md).
 
-Editable C# source, the data builder and focused checks are in the [source folder](source/README.md). GitHub release downloads contain `MeitouLostPropertyBarrel-source-1.0.3.zip` instead; extract it into `source/` to use the source links and build instructions.
+Editable C# source, the data builder and focused checks are in the [source folder](source/README.md). GitHub release downloads contain `MeitouLostPropertyBarrel-source-1.0.4.zip` instead; extract it into `source/` to use the source links and build instructions.
 
 Build with .NET 11:
 
 `./source/build.ps1 -MeitouRuntimePath "I:\.other.games\_kenshi_meitou\versions\0.56.0"`
 
-The builder reads the user's vanilla game data via KENSHI_PATH, merges the normal base files and creates a two-record .mod patch. It does not redistribute vanilla meshes, collision files or textures.
+The maintained `.mod` includes nine mesh parts and their materials. The custom arrangement reuses Kenshi textures and barrel collision from the installed game. Model export tools are in `source/tools/model-preview/`; see [model workflow](source/docs/MODEL.md). The older `tools/builder` creates only the original vanilla-barrel scaffold and must not replace the current model package.
+
+## Model update
+
+Version 1.0.4 adds the new barrel, weapons and armour arrangement. The building ID, inventory size, stacking and cleaning features are retained, so existing barrels use the new appearance. The new model is tested in-game.
 
 ## Compatibility update
 
@@ -48,7 +52,7 @@ Tested in-game on MeitouClient 0.56.0, including the optional uniform-tag remova
 
 ## Credits and license
 
-Code by SavageBulldog. Inspired by Fixcrate’s storage-cleaning idea; no Fixcrate files or code are included. Vanilla barrel assets belong to Kenshi/Lo-Fi Games and remain in the game installation. Independent code is licensed under GNU GPL version 3; see [LICENSE](source/LICENSE).
+Code by SavageBulldog. Inspired by Fixcrate’s storage-cleaning idea; no Fixcrate files or code are included. The arranged model is derived from Kenshi barrel, weapon and armour assets. Original game assets remain the property of Kenshi/Lo-Fi Games; textures and collision are referenced from the installed game. Independent code is licensed under GNU GPL version 3; see [LICENSE](source/LICENSE).
 
 ---
 

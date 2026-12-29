@@ -9,13 +9,16 @@ Editable source and build support for [MeitouLostPropertyBarrel](../README.md). 
 - `MeitouLostPropertyBarrel.csproj`: mod library; output assembly remains `MeitouLostPropertyBarrel.dll`.
 - `src/`: production C# code.
 - `tests/`: existing executable checks, entered through `Tests.csproj`.
-- `tools/`: development tools, present only where needed (the barrel data builder).
+- `tools/model-preview/`: Blender export and staged model packaging; see [model workflow](docs/MODEL.md).
+- `tools/builder/`: legacy vanilla-barrel scaffold generator; does not reproduce the current model.
 - `docs/`: current build instructions and mod-specific technical/upstream notes.
 - `artifacts/`: ignored generated build outputs, created by the build.
 
 Local release ZIPs are in repository-root `.releases/`, outside the mod folders and ignored by Git.
 
 Tested in-game on MeitouClient 0.56.0.
+
+Version 1.0.4 adds the tested custom barrel model, with weapons and armour. Runtime model files live in `../meshes/`; its exported part/material records are in the maintained `.mod`.
 
 Version 1.0.3 supports both the newer faction-based and older seat-based `HeldItemTheft.ClearsMarks` signatures, fixing startup on Meitou 0.56.0.
 
