@@ -38,4 +38,4 @@ Tested in multiplayer on MeitouClient 0.51.0.
 
 [Back to main page](../README.md)
 
-made with ❤️ by SavageBulldogOG
+made with ❤️ by SavageBulldog

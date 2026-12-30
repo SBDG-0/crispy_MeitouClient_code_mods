@@ -37,4 +37,4 @@ Requires .NET 11. Change the runtime path to the compatible installed version yo
 
 [Back to main page](../../README.md)
 
-made with ❤️ by SavageBulldogOG
+made with ❤️ by SavageBulldog

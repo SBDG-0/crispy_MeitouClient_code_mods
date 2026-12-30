@@ -58,4 +58,4 @@ Code by SavageBulldog. Inspired by Fixcrate’s storage-cleaning idea; no Fixcra
 
 [Back to main page](../README.md)
 
-made with ❤️ by SavageBulldogOG
+made with ❤️ by SavageBulldog

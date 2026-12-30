@@ -55,6 +55,6 @@ Code is distributed under [GNU GPL version 3](source/LICENSE). Existing upstream
 
 [Back to main page](../README.md)
 
-made with ❤️ by SavageBulldogOG
+made with ❤️ by SavageBulldog
 
 
